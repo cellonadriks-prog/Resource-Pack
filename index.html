@@ -2,39 +2,391 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATELIER VINTAGE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Vintage | Timeless Elegance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;display:grid;place-items:center;
- background:linear-gradient(135deg,#211812,#80664e);
- color:#f4e9d8;font-family:Georgia,serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-main{
- width:min(380px,90%);padding:40px 30px;text-align:center;
- background:#30241c;border:1px solid #b89a70;
+
+:root {
+  --gold: #c9a36c;
+  --light-gold: #ead6b1;
+  --dark: #100d09;
+  --brown: #251b12;
 }
-h1{letter-spacing:3px;font-size:27px}
-p{color:#c8b69e}
-input,button{width:100%;padding:14px;margin:8px 0}
-input{background:#f4e9d8;border:0}
-button{background:#b89a70;border:0;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-#message{overflow-wrap:anywhere}
+
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  color: var(--light-gold);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* WATCH IMAGE */
+
+.watch-section {
+  position: relative;
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      rgba(15,10,6,.15),
+      rgba(15,10,6,.55)
+    ),
+    url("https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1200")
+    center/cover no-repeat;
+}
+
+.watch-caption {
+  position: absolute;
+  bottom: 45px;
+  left: 40px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #e6c38b;
+}
+
+/* LOGIN */
+
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 35px;
+  background: radial-gradient(
+    circle at top,
+    #251b12,
+    #100d09 70%
+  );
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.monogram {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 65px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.logo h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  margin-top: 12px;
+}
+
+.logo p {
+  font-size: 9px;
+  letter-spacing: 5px;
+  margin-top: 12px;
+  color: #b99a6c;
+}
+
+.card {
+  border: 1px solid rgba(201,163,108,.5);
+  padding: 38px 32px;
+  background: rgba(255,255,255,.015);
+}
+
+.card h2 {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  font-weight: 400;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: #bca889;
+  margin: 8px 0 30px;
+}
+
+/* INPUTS */
+
+.input-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #66533d;
+  border-radius: 4px;
+  outline: none;
+  background: #17120d;
+  color: #f4e5c9;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(201,163,108,.1);
+}
+
+input::placeholder {
+  color: #94816a;
+}
+
+.password-input {
+  padding-right: 65px;
+}
+
+#togglePassword {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 8px;
+}
+
+/* BUTTONS */
+
+button.action {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+#login {
+  background: linear-gradient(110deg,#e4c99e,#a87942);
+  color: #1b130b;
+  border: none;
+  font-weight: 600;
+}
+
+#signup {
+  background: transparent;
+  color: #dfbd87;
+  border: 1px solid #b58b55;
+}
+
+#google {
+  background: #eee7dc;
+  color: #292018;
+  border: none;
+}
+
+button.action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 23px 0;
+  color: #bba27e;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #66533d;
+}
+
+#message {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--light-gold);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #b99a6c;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-section {
+    min-height: 0;
+    height: 260px;
+  }
+
+  .watch-caption {
+    bottom: 20px;
+    left: 20px;
+  }
+
+  .login-section {
+    padding: 40px 20px;
+  }
+
+  .logo {
+    margin-bottom: 28px;
+  }
+
+  .card {
+    padding: 30px 22px;
+  }
+}
+
+@media(max-width: 360px) {
+  .logo h1 {
+    font-size: 25px;
+    letter-spacing: 4px;
+  }
+}
 </style>
 </head>
+
 <body>
-<main>
-<h1>ATELIER VINTAGE</h1>
-<p>TIMELESS ELEGANCE</p>
-<input id="email" type="email" placeholder="Email address" autocomplete="email">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button id="signup">CREATE ACCOUNT</button>
-<button id="login">SIGN IN</button>
-<button id="google">CONTINUE WITH GOOGLE</button>
-<p id="message" role="status"></p>
-</main>
+
+<div class="page">
+
+  <section class="watch-section">
+    <div class="watch-caption">
+      TIMELESS CRAFTSMANSHIP
+    </div>
+  </section>
+
+  <section class="login-section">
+
+    <div class="container">
+
+      <header class="logo">
+        <div class="monogram">AV</div>
+        <h1>ATELIER VINTAGE</h1>
+        <p>TIMELESS ELEGANCE</p>
+      </header>
+
+      <main class="card">
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+          Sign in to continue your journey.
+        </p>
+
+        <div class="input-wrap">
+          <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            class="password-input"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            type="button"
+            id="togglePassword"
+            aria-label="Show password"
+          >SHOW</button>
+        </div>
+
+        <button class="action" id="login" type="button">
+          SIGN IN
+        </button>
+
+        <button class="action" id="signup" type="button">
+          CREATE ACCOUNT
+        </button>
+
+        <div class="divider">or</div>
+
+        <button class="action" id="google" type="button">
+          CONTINUE WITH GOOGLE
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+      </main>
+
+      <footer class="footer">
+        Luxury. Heritage. Timeless.
+      </footer>
+
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", () => {
+  const showing = password.type === "text";
+  password.type = showing ? "password" : "text";
+  toggle.textContent = showing ? "SHOW" : "HIDE";
+  toggle.setAttribute(
+    "aria-label",
+    showing ? "Show password" : "Hide password"
+  );
+});
+</script>
+
 <script type="module" src="/auth.js"></script>
+
 </body>
 </html>
