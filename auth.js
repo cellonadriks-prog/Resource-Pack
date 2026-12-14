@@ -10,12 +10,12 @@ import {
 // Replace this whole configuration with the Web App config
 // from Firebase Console > Project settings > General > Your apps.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyBlJI9zzsYCzgZIcGUVf7PzO_41qO-8ehc",
   authDomain: "atelier-vintage.firebaseapp.com",
   projectId: "atelier-vintage",
   storageBucket: "atelier-vintage.firebasestorage.app",
   messagingSenderId: "514378719746",
-  appId: "YOUR_APP_ID"
+  appId: "1:514378719746:web:79a8a816233c6a8c08fd1b"
 };
 
 const app = initializeApp(firebaseConfig);
