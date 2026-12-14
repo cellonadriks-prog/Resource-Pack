@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER VINTAGE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:linear-gradient(135deg,#211812,#80664e);
+ color:#f4e9d8;font-family:Georgia,serif;
+}
+main{
+ width:min(380px,90%);padding:40px 30px;text-align:center;
+ background:#30241c;border:1px solid #b89a70;
+}
+h1{letter-spacing:3px;font-size:27px}
+p{color:#c8b69e}
+input,button{width:100%;padding:14px;margin:8px 0}
+input{background:#f4e9d8;border:0}
+button{background:#b89a70;border:0;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+#message{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>ATELIER VINTAGE</h1>
+<p>TIMELESS ELEGANCE</p>
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="signup">CREATE ACCOUNT</button>
+<button id="login">SIGN IN</button>
+<button id="google">CONTINUE WITH GOOGLE</button>
+<p id="message" role="status"></p>
+</main>
+<script type="module" src="/auth.js"></script>
+</body>
+</html>
