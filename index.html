@@ -372,21 +372,23 @@ button:disabled {
 </div>
 
 <script>
-const password = document.getElementById("password");
-const toggle = document.getElementById("togglePassword");
+(() => {
+  const passwordInput = document.getElementById("password");
+  const toggleBtn = document.getElementById("togglePassword");
 
-toggle.addEventListener("click", () => {
-  const showing = password.type === "text";
-  password.type = showing ? "password" : "text";
-  toggle.textContent = showing ? "SHOW" : "HIDE";
-  toggle.setAttribute(
-    "aria-label",
-    showing ? "Show password" : "Hide password"
-  );
-});
+  toggleBtn.addEventListener("click", () => {
+    const showing = passwordInput.type === "text";
+    passwordInput.type = showing ? "password" : "text";
+    toggleBtn.textContent = showing ? "SHOW" : "HIDE";
+    toggleBtn.setAttribute(
+      "aria-label",
+      showing ? "Show password" : "Hide password"
+    );
+  });
+})();
 </script>
 
-<script type="module" src="/auth.js"></script>
+<script type="module" src="auth.js"></script>
 
 </body>
 </html>
