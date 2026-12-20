@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -5,6 +6,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
+  FacebookAuthProvider,
   signInWithPopup
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -30,10 +32,11 @@ const message = document.getElementById("message");
 const signup = document.getElementById("signup");
 const login = document.getElementById("login");
 const google = document.getElementById("google");
+const facebook = document.getElementById("facebook");
 
 const REDIRECT_URL = "https://sites.google.com/view/direkejdcellona/home";
 
-const buttons = [signup, login, google];
+const buttons = [signup, login, google, facebook].filter(Boolean);
 
 // FRIENDLY ERROR MESSAGES
 function showError(error) {
@@ -44,7 +47,13 @@ function showError(error) {
     "auth/invalid-credential": "Incorrect email or password.",
     "auth/user-not-found": "No account found with this email.",
     "auth/wrong-password": "Incorrect password.",
-    "auth/popup-closed-by-user": "Google sign-in was cancelled."
+    "auth/popup-closed-by-user": "Sign-in was cancelled.",
+    "auth/account-exists-with-different-credential":
+      "An account already exists with this email. Please sign in using your original method.",
+    "auth/unauthorized-domain":
+      "This domain is not authorized in Firebase.",
+    "auth/operation-not-allowed":
+      "This sign-in method is not enabled in Firebase."
   };
 
   message.textContent =
@@ -121,5 +130,25 @@ google.addEventListener("click", async () => {
   } catch (error) {
     showError(error);
     setLoading(false, google, originalText);
+  }
+});
+
+// FACEBOOK SIGN IN
+facebook.addEventListener("click", async () => {
+  const originalText = facebook.textContent;
+
+  try {
+    message.textContent = "";
+    setLoading(true, facebook, originalText);
+
+    const provider = new FacebookAuthProvider();
+
+    await signInWithPopup(auth, provider);
+
+    window.location.href = REDIRECT_URL;
+
+  } catch (error) {
+    showError(error);
+    setLoading(false, facebook, originalText);
   }
 });
