@@ -309,7 +309,7 @@ button.action {
   transform: translateY(-2px);
 }
 
-#google, #facebook {
+#google {
   border: 1px solid #746047;
   background: transparent;
   color: #e8d7bd;
@@ -318,11 +318,6 @@ button.action {
 #google:hover {
   border-color: var(--gold);
   background: rgba(201,163,108,.06);
-}
-
-#facebook:hover {
-  border-color: #1877F2;
-  background: rgba(24,119,242,.07);
 }
 
 button:disabled {
@@ -337,15 +332,6 @@ button:disabled {
   color: #e4c99e;
   font-weight: 600;
   font-size: 14px;
-}
-
-.facebook-mark {
-  display: inline-block;
-  margin-right: 10px;
-  color: #1877F2;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  font-size: 16px;
 }
 
 .divider {
@@ -518,8 +504,12 @@ button:disabled {
         </div>
 
         <div class="mode-switch">
-          <button class="mode-button" id="showSignIn" type="button">SIGN IN</button>
-          <button class="mode-button active" id="showSignUp" type="button">CREATE ACCOUNT</button>
+          <button class="mode-button" id="showSignIn" type="button">
+            SIGN IN
+          </button>
+          <button class="mode-button active" id="showSignUp" type="button">
+            CREATE ACCOUNT
+          </button>
         </div>
 
         <div class="field">
@@ -544,7 +534,11 @@ button:disabled {
               autocomplete="new-password"
               required
             >
-            <button type="button" class="password-toggle" id="togglePassword">SHOW</button>
+            <button
+              type="button"
+              class="password-toggle"
+              id="togglePassword"
+            >SHOW</button>
           </div>
         </div>
 
@@ -559,12 +553,21 @@ button:disabled {
               autocomplete="new-password"
               required
             >
-            <button type="button" class="password-toggle" id="toggleConfirm">SHOW</button>
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggleConfirm"
+            >SHOW</button>
           </div>
         </div>
 
-        <button class="action" id="signup" type="button">CREATE ACCOUNT</button>
-        <button class="action" id="login" type="button" hidden>SIGN IN</button>
+        <button class="action" id="signup" type="button">
+          CREATE ACCOUNT
+        </button>
+
+        <button class="action" id="login" type="button" hidden>
+          SIGN IN
+        </button>
 
         <div class="divider">or continue with</div>
 
@@ -573,18 +576,18 @@ button:disabled {
           CONTINUE WITH GOOGLE
         </button>
 
-        <button class="action" id="facebook" type="button">
-          <span class="facebook-mark">f</span>
-          CONTINUE WITH FACEBOOK
-        </button>
-
         <p id="message" role="status" aria-live="polite"></p>
 
       </main>
 
-      <footer class="footer">Luxury. Heritage. Timeless.</footer>
+      <footer class="footer">
+        Luxury. Heritage. Timeless.
+      </footer>
 
-      <a class="back-link" href="https://sites.google.com/view/direkejdcellona/home">
+      <a
+        class="back-link"
+        href="https://sites.google.com/view/direkejdcellona/home"
+      >
         ← BACK TO ATELIER VINTAGE
       </a>
 
@@ -617,7 +620,9 @@ button:disabled {
 
     message.textContent = "";
 
-    title.textContent = isSignup ? "Create Account" : "Welcome Back";
+    title.textContent = isSignup
+      ? "Create Account"
+      : "Welcome Back";
 
     subtitle.textContent = isSignup
       ? "Begin your journey through time."
@@ -653,6 +658,7 @@ button:disabled {
 
   function toggleVisibility(input, button) {
     const showing = input.type === "text";
+
     input.type = showing ? "password" : "text";
     button.textContent = showing ? "SHOW" : "HIDE";
   }
@@ -677,7 +683,7 @@ button:disabled {
 })();
 </script>
 
-<script type="module" src="auth.js"></script>
+<script type="module" src="./auth.js"></script>
 
 </body>
 </html>
