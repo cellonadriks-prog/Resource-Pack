@@ -8,19 +8,20 @@
 
 <title>Atelier Vintage | The Art of Time</title>
 
+<meta name="description" content="Atelier Vintage — A celebration of heritage, craftsmanship, and the enduring beauty of time.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #100d09;
-  --card: #19140f;
-  --gold: #c6a46a;
-  --gold-light: #e2c58f;
-  --text: #f5efe5;
-  --muted: #a79b89;
-  --border: rgba(198,164,106,.22);
+  --gold: #c9a36c;
+  --light-gold: #ead6b1;
+  --dark: #100d09;
+  --brown: #251b12;
+  --muted: #a9957b;
+  --line: rgba(201,163,108,.27);
 }
 
 * {
@@ -31,73 +32,113 @@
 
 body {
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--dark);
+  color: var(--light-gold);
   font-family: 'Montserrat', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(198,164,106,.09), transparent 35%),
-    radial-gradient(circle at 85% 80%, rgba(198,164,106,.06), transparent 35%);
-  pointer-events: none;
+button, input {
+  font: inherit;
 }
 
-.container {
-  width: 100%;
-  max-width: 1100px;
-  min-height: 650px;
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--light-gold);
+  outline-offset: 4px;
+}
+
+.page {
+  min-height: 100vh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: rgba(25,20,15,.94);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 25px 80px rgba(0,0,0,.45);
-  animation: pageReveal 1s ease both;
-}
-
-@keyframes pageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  grid-template-columns: 1.05fr .95fr;
 }
 
 .visual {
   position: relative;
-  min-height: 650px;
+  min-height: 100vh;
+  overflow: hidden;
   background:
-    linear-gradient(to top, rgba(16,13,9,.92), rgba(16,13,9,.08)),
-    url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85")
+    linear-gradient(
+      180deg,
+      rgba(12,8,5,.05),
+      rgba(12,8,5,.25) 50%,
+      rgba(12,8,5,.85)
+    ),
+    url("https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1600&q=85")
     center/cover no-repeat;
-  display: flex;
-  align-items: flex-end;
-  padding: 55px;
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(234,214,177,.22);
+  pointer-events: none;
 }
 
 .visual-content {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  animation: fadeUp 1.2s ease both;
+  left: 9%;
+  right: 9%;
+  bottom: 11%;
 }
 
-@keyframes fadeUp {
+.eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 5px;
+  margin-bottom: 19px;
+}
+
+.visual h2 {
+  max-width: 510px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: .94;
+  font-weight: 400;
+}
+
+.visual h2 em {
+  color: var(--light-gold);
+  font-weight: 400;
+}
+
+.visual-description {
+  margin-top: 22px;
+  color: rgba(248,238,220,.72);
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 1px;
+  max-width: 330px;
+}
+
+.auth-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 35px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #302217 0%,
+      transparent 55%
+    ),
+    var(--dark);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 410px;
+  animation: reveal .8s ease both;
+}
+
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -105,205 +146,217 @@ body::before {
   }
 }
 
-.visual small {
-  color: var(--gold-light);
-  letter-spacing: 5px;
-  font-size: 10px;
-  text-transform: uppercase;
+.logo {
+  text-align: center;
+  margin-bottom: 37px;
 }
 
-.visual h1 {
+.monogram {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(45px, 5vw, 72px);
-  line-height: .95;
-  font-weight: 500;
-  margin: 18px 0;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--gold);
+  letter-spacing: -5px;
 }
 
-.visual p {
-  color: #d0c5b5;
-  font-size: 11px;
-  line-height: 2;
-  letter-spacing: 1px;
-  max-width: 280px;
+.logo h1 {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 5px;
 }
 
-.auth-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 55px;
+.logo p {
+  margin-top: 11px;
+  color: #b99a6c;
+  font-size: 8px;
+  letter-spacing: 5px;
 }
 
 .auth-card {
-  width: 100%;
-  max-width: 370px;
-  transition: opacity .25s ease, transform .25s ease;
+  padding: 36px 32px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.018);
+  box-shadow: 0 20px 70px rgba(0,0,0,.18);
+  transition: opacity .22s ease, transform .22s ease;
 }
 
-.brand {
+.auth-card.changing {
+  opacity: .35;
+  transform: translateY(5px);
+}
+
+.card-top {
   text-align: center;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
-.brand h2 {
+.card-top .eyebrow {
+  margin-bottom: 10px;
+  font-size: 8px;
+}
+
+.card-top h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 38px;
-  font-weight: 500;
-  letter-spacing: 3px;
+  font-size: 43px;
+  line-height: 1;
+  font-weight: 400;
 }
 
-.brand span {
-  display: block;
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 5px;
-  margin-top: 7px;
-}
-
-.heading {
-  margin-bottom: 27px;
-}
-
-.heading h3 {
+.card-top p {
+  margin-top: 12px;
+  color: var(--muted);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 500;
-  margin-bottom: 7px;
+  font-size: 18px;
 }
 
-.heading p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.7;
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
 }
 
-.tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 27px;
-}
-
-.tab {
-  flex: 1;
-  background: none;
-  border: none;
-  color: var(--muted);
-  padding: 13px 5px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 10px;
-  letter-spacing: 1.5px;
+.mode-button {
   position: relative;
-  transition: color .3s ease;
+  padding: 13px 5px;
+  border: 0;
+  background: transparent;
+  color: #88765f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color .3s;
 }
 
-.tab.active {
-  color: var(--gold-light);
+.mode-button.active {
+  color: var(--light-gold);
 }
 
-.tab.active::after {
+.mode-button.active::after {
   content: "";
   position: absolute;
   bottom: -1px;
-  left: 0;
-  width: 100%;
+  left: 20%;
+  width: 60%;
   height: 1px;
   background: var(--gold);
 }
 
 .field {
-  margin-bottom: 19px;
+  margin-bottom: 16px;
 }
 
 .field label {
   display: block;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
   margin-bottom: 9px;
-  text-transform: uppercase;
+  color: #c5ad8a;
+  font-size: 9px;
+  letter-spacing: 1.5px;
 }
 
-.field input {
-  width: 100%;
-  padding: 14px 15px;
-  color: var(--text);
-  background: rgba(255,255,255,.025);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  outline: none;
-  font-family: inherit;
-  font-size: 12px;
-  transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
-}
-
-.field input:focus {
-  border-color: var(--gold);
-  background: rgba(198,164,106,.045);
-  box-shadow: 0 0 0 3px rgba(198,164,106,.07);
-}
-
-.field input::placeholder {
-  color: #72695d;
-}
-
-.password-wrap {
+.input-wrap {
   position: relative;
 }
 
-.password-wrap input {
+input {
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid #51412f;
+  border-radius: 2px;
+  outline: none;
+  background: rgba(10,8,6,.55);
+  color: #f4e5c9;
+  font-size: 12px;
+  transition: border-color .3s, background .3s;
+}
+
+input::placeholder {
+  color: #766957;
+}
+
+input:focus {
+  border-color: var(--gold);
+  background: rgba(201,163,108,.035);
+}
+
+.password-input {
   padding-right: 65px;
 }
 
-.toggle-password {
+.password-toggle {
   position: absolute;
-  right: 13px;
   top: 50%;
+  right: 13px;
   transform: translateY(-50%);
+  padding: 7px;
+  border: 0;
+  background: transparent;
   color: var(--gold);
   font-size: 9px;
-  cursor: pointer;
-  background: none;
-  border: none;
   letter-spacing: 1px;
-}
-
-.primary-btn {
-  width: 100%;
-  padding: 15px;
-  margin-top: 5px;
-  background: var(--gold);
-  color: #17110a;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
   cursor: pointer;
-  transition: background .3s ease, color .3s ease, transform .3s ease;
 }
 
-.primary-btn:hover {
-  background: var(--gold-light);
+button.action {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+#signup, #login {
+  border: 1px solid var(--gold);
+  background: linear-gradient(110deg, #e4c99e, #b58b55);
+  color: #1b130b;
+  font-weight: 600;
+}
+
+#signup:hover, #login:hover {
+  background: #f0d8b1;
+  box-shadow: 0 7px 25px rgba(201,163,108,.13);
   transform: translateY(-2px);
 }
 
-.primary-btn:disabled {
+#google {
+  border: 1px solid #746047;
+  background: transparent;
+  color: #e8d7bd;
+}
+
+#google:hover {
+  border-color: var(--gold);
+  background: rgba(201,163,108,.06);
+}
+
+button:disabled {
   opacity: .6;
-  cursor: not-allowed;
-  transform: none;
+  cursor: wait;
+  transform: none !important;
+}
+
+.google-mark {
+  display: inline-block;
+  margin-right: 10px;
+  color: #e4c99e;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .divider {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 25px 0;
-  color: #766c5e;
-  font-size: 9px;
-  letter-spacing: 2px;
+  margin: 23px 0;
+  color: #a9957b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
 }
 
 .divider::before,
@@ -311,88 +364,125 @@ body::before {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--border);
+  background: var(--line);
 }
 
-.google-btn {
-  width: 100%;
-  padding: 13px;
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-family: inherit;
-  font-size: 10px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: all .3s ease;
-}
-
-.google-btn:hover {
-  border-color: var(--gold);
-  background: rgba(198,164,106,.06);
-}
-
-.message {
-  min-height: 20px;
+#message {
+  min-height: 18px;
   margin-top: 17px;
   text-align: center;
+  color: #e3bd88;
   font-size: 10px;
-  line-height: 1.6;
-  color: var(--gold-light);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .footer {
-  margin-top: 30px;
+  margin-top: 28px;
   text-align: center;
-  color: #766c5e;
+  color: #b99a6c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.back-link {
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  color: #9b876d;
   font-size: 9px;
   letter-spacing: 1px;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.back-link:hover {
+  color: var(--light-gold);
 }
 
 [hidden] {
   display: none !important;
 }
 
-@media(max-width: 800px) {
-  body {
-    padding: 18px;
+@media (max-width: 850px) {
+  .page {
+    grid-template-columns: .85fr 1.15fr;
   }
 
-  .container {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-  }
-
-  .visual {
-    min-height: 260px;
-    padding: 30px;
-  }
-
-  .visual h1 {
-    font-size: 48px;
+  .visual h2 {
+    font-size: 55px;
   }
 
   .auth-section {
-    padding: 40px 28px;
+    padding: 40px 25px;
   }
 }
 
-@media(max-width: 420px) {
-  body {
-    padding: 10px;
+@media (max-width: 650px) {
+  .page {
+    display: flex;
+    flex-direction: column;
   }
 
   .visual {
     min-height: 220px;
+    height: 220px;
+  }
+
+  .visual::after {
+    inset: 12px;
+  }
+
+  .visual-content {
+    left: 30px;
+    bottom: 27px;
+  }
+
+  .visual-content .eyebrow {
+    margin-bottom: 8px;
+    font-size: 8px;
+  }
+
+  .visual h2 {
+    font-size: 43px;
+  }
+
+  .visual-description {
+    display: none;
   }
 
   .auth-section {
-    padding: 35px 20px;
+    min-height: calc(100vh - 220px);
+    padding: 38px 20px;
   }
 
-  .brand h2 {
-    font-size: 32px;
+  .logo {
+    margin-bottom: 28px;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo h1 {
+    font-size: 23px;
+    letter-spacing: 3px;
+  }
+
+  .auth-card {
+    padding: 25px 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -400,178 +490,246 @@ body::before {
 
 <body>
 
-<main class="container">
+<div class="page">
 
   <section class="visual">
     <div class="visual-content">
-      <small>Timeless by design</small>
-      <h1>The Art<br>of Time.</h1>
-      <p>
-        Discover timeless pieces. A curated expression
-        of elegance, character, and individuality.
+      <p class="eyebrow">THE ART OF TIME</p>
+      <h2>Some things<br>are <em>timeless.</em></h2>
+      <p class="visual-description">
+        A celebration of heritage, craftsmanship, and the enduring beauty of time.
       </p>
     </div>
   </section>
 
   <section class="auth-section">
-    <div class="auth-card" id="authCard">
+    <div class="auth-container">
 
-      <div class="brand">
-        <h2>ATELIER</h2>
-        <span>VINTAGE</span>
-      </div>
+      <header class="logo">
+        <div class="monogram">AV</div>
+        <h1>ATELIER VINTAGE</h1>
+        <p>TIMELESS ELEGANCE</p>
+      </header>
 
-      <div class="heading">
-        <h3 id="title">Welcome Back</h3>
-        <p id="subtitle">Sign in to continue your experience.</p>
-      </div>
+      <main class="auth-card" id="authCard">
 
-      <div class="tabs">
-        <button class="tab active" id="showSignIn" type="button">
-          SIGN IN
-        </button>
+        <div class="card-top">
+          <p class="eyebrow">WELCOME TO ATELIER VINTAGE</p>
+          <h2 id="formTitle">Create Account</h2>
+          <p id="formSubtitle">Begin your journey through time.</p>
+        </div>
 
-        <button class="tab" id="showSignUp" type="button">
-          CREATE ACCOUNT
-        </button>
-      </div>
-
-      <form id="authForm">
+        <div class="mode-switch">
+          <button class="mode-button" id="showSignIn" type="button">
+            SIGN IN
+          </button>
+          <button class="mode-button active" id="showSignUp" type="button">
+            CREATE ACCOUNT
+          </button>
+        </div>
 
         <div class="field">
-          <label for="email">Email Address</label>
+          <label for="email">EMAIL ADDRESS</label>
           <input
             type="email"
             id="email"
             placeholder="Enter your email"
             autocomplete="email"
+            maxlength="254"
             required
           >
         </div>
 
         <div class="field">
-          <label for="password">Password</label>
-
-          <div class="password-wrap">
+          <label for="password">PASSWORD</label>
+          <div class="input-wrap">
             <input
               type="password"
               id="password"
+              class="password-input"
               placeholder="Enter your password"
-              autocomplete="current-password"
+              autocomplete="new-password"
               required
             >
-
             <button
               type="button"
-              class="toggle-password"
+              class="password-toggle"
               id="togglePassword"
-            >
-              SHOW
-            </button>
+              aria-label="Show password"
+              aria-controls="password"
+            >SHOW</button>
           </div>
         </div>
 
-        <div class="field" id="confirmField" hidden>
-          <label for="confirmPassword">Confirm Password</label>
-
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-            autocomplete="new-password"
-          >
+        <div class="field" id="confirmField">
+          <label for="confirmPassword">CONFIRM PASSWORD</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              class="password-input"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggleConfirm"
+              aria-label="Show confirm password"
+              aria-controls="confirmPassword"
+            >SHOW</button>
+          </div>
         </div>
 
-        <button type="submit" class="primary-btn" id="submitBtn">
+        <button class="action" id="signup" type="button">
+          CREATE ACCOUNT
+        </button>
+
+        <button class="action" id="login" type="button" hidden>
           SIGN IN
         </button>
 
-      </form>
+        <div class="divider">or continue with</div>
 
-      <div class="divider">OR CONTINUE WITH</div>
+        <button class="action" id="google" type="button">
+          <span class="google-mark" aria-hidden="true">G</span>
+          CONTINUE WITH GOOGLE
+        </button>
 
-      <button class="google-btn" id="google" type="button">
-        Continue with Google
-      </button>
+        <p id="message" role="status" aria-live="polite"></p>
 
-      <p class="message" id="message" role="status" aria-live="polite"></p>
+      </main>
 
-      <div class="footer">
-        © 2026 ATELIER VINTAGE
-      </div>
+      <footer class="footer">
+        Luxury. Heritage. Timeless.
+      </footer>
+
+      <a class="back-link" href="https://sites.google.com/view/direkejdcellona/home">
+        ← BACK TO ATELIER VINTAGE
+      </a>
 
     </div>
   </section>
 
-</main>
+</div>
 
 <script>
-const authCard = document.getElementById("authCard");
-const title = document.getElementById("title");
-const subtitle = document.getElementById("subtitle");
-const confirmField = document.getElementById("confirmField");
-const confirmPassword = document.getElementById("confirmPassword");
-const submitBtn = document.getElementById("submitBtn");
-const showSignIn = document.getElementById("showSignIn");
-const showSignUp = document.getElementById("showSignUp");
-const password = document.getElementById("password");
-const email = document.getElementById("email");
-const togglePassword = document.getElementById("togglePassword");
-const authForm = document.getElementById("authForm");
-const message = document.getElementById("message");
+(() => {
+  const authCard = document.getElementById("authCard");
 
-let currentMode = "login";
-let transitionTimer;
+  const signup = document.getElementById("signup");
+  const login = document.getElementById("login");
 
-function setMode(mode) {
-  if (mode === currentMode) return;
+  const showSignIn = document.getElementById("showSignIn");
+  const showSignUp = document.getElementById("showSignUp");
 
-  currentMode = mode;
-  clearTimeout(transitionTimer);
+  const title = document.getElementById("formTitle");
+  const subtitle = document.getElementById("formSubtitle");
 
-  authCard.style.opacity = "0";
-  authCard.style.transform = "translateY(8px)";
+  const confirmField = document.getElementById("confirmField");
 
-  transitionTimer = setTimeout(() => {
-    const isSignup = mode === "signup";
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
 
-    title.textContent = isSignup ? "Create Account" : "Welcome Back";
-    subtitle.textContent = isSignup
-      ? "Create your account and discover timeless style."
-      : "Sign in to continue your experience.";
+  const message = document.getElementById("message");
 
-    confirmField.hidden = !isSignup;
-    confirmPassword.required = isSignup;
+  let currentMode = "signup";
+  let transitionTimer;
 
-    submitBtn.textContent = isSignup ? "CREATE ACCOUNT" : "SIGN IN";
+  function setMode(mode) {
+    if (mode === currentMode) return;
 
-    showSignUp.classList.toggle("active", isSignup);
-    showSignIn.classList.toggle("active", !isSignup);
+    currentMode = mode;
 
-    password.autocomplete = isSignup ? "new-password" : "current-password";
-    message.textContent = "";
+    clearTimeout(transitionTimer);
 
-    authCard.style.opacity = "1";
-    authCard.style.transform = "translateY(0)";
-  }, 220);
-}
+    authCard.classList.add("changing");
 
-showSignIn.addEventListener("click", () => setMode("login"));
-showSignUp.addEventListener("click", () => setMode("signup"));
+    transitionTimer = setTimeout(() => {
+      const isSignup = mode === "signup";
 
-togglePassword.addEventListener("click", () => {
-  const isPassword = password.type === "password";
-  password.type = isPassword ? "text" : "password";
-  togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
-});
+      message.textContent = "";
 
-authForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  // Firebase authentication is handled by auth.js
-});
+      title.textContent = isSignup
+        ? "Create Account"
+        : "Welcome Back";
+
+      subtitle.textContent = isSignup
+        ? "Begin your journey through time."
+        : "Sign in to continue your journey.";
+
+      confirmField.hidden = !isSignup;
+      confirmPassword.required = isSignup;
+
+      signup.hidden = !isSignup;
+      login.hidden = isSignup;
+
+      showSignUp.classList.toggle("active", isSignup);
+      showSignIn.classList.toggle("active", !isSignup);
+
+      password.autocomplete = isSignup
+        ? "new-password"
+        : "current-password";
+
+      password.value = "";
+      confirmPassword.value = "";
+
+      password.type = "password";
+      confirmPassword.type = "password";
+
+      document.getElementById("togglePassword").textContent = "SHOW";
+      document.getElementById("toggleConfirm").textContent = "SHOW";
+
+      document.getElementById("togglePassword")
+        .setAttribute("aria-label", "Show password");
+
+      document.getElementById("toggleConfirm")
+        .setAttribute("aria-label", "Show confirm password");
+
+      authCard.classList.remove("changing");
+
+    }, 180);
+  }
+
+  showSignIn.addEventListener("click", () => setMode("login"));
+  showSignUp.addEventListener("click", () => setMode("signup"));
+
+  function toggleVisibility(input, button, label) {
+    const showing = input.type === "text";
+
+    input.type = showing ? "password" : "text";
+    button.textContent = showing ? "SHOW" : "HIDE";
+    button.setAttribute(
+      "aria-label",
+      showing ? `Show ${label}` : `Hide ${label}`
+    );
+  }
+
+  const togglePassword = document.getElementById("togglePassword");
+  const toggleConfirm = document.getElementById("toggleConfirm");
+
+  togglePassword.addEventListener("click", () => {
+    toggleVisibility(password, togglePassword, "password");
+  });
+
+  toggleConfirm.addEventListener("click", () => {
+    toggleVisibility(confirmPassword, toggleConfirm, "confirm password");
+  });
+
+  signup.addEventListener("click", () => {
+    if (currentMode !== "signup") setMode("signup");
+  });
+
+  login.addEventListener("click", () => {
+    if (currentMode !== "login") setMode("login");
+  });
+
+})();
 </script>
 
-<script type="module" src="./auth.js"></script>
+<script type="module" src="auth.js"></script>
 
 </body>
 </html>
