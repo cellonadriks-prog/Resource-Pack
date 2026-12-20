@@ -32,6 +32,7 @@ const authReady = setPersistence(
   browserLocalPersistence
 );
 
+// LANDING PAGE
 const REDIRECT_URL =
   "https://sites.google.com/view/direkejdcellona/home";
 
@@ -64,23 +65,19 @@ const missing = Object.entries(required)
   .map(([name]) => name);
 
 if (missing.length) {
-  throw new Error(
-    "Missing HTML elements: " + missing.join(", ")
-  );
+  throw new Error("Missing HTML elements: " + missing.join(", "));
 }
 
 // BUTTON MANAGEMENT
 const buttons = [signup, login, google, facebook];
 
 buttons.forEach(button => {
-  button.dataset.originalText =
-    button.textContent.trim();
+  button.dataset.originalText = button.textContent.trim();
 });
 
 function setLoading(loading, activeButton = null) {
   buttons.forEach(button => {
     button.disabled = loading;
-
     button.textContent =
       button === activeButton && loading
         ? "PLEASE WAIT..."
@@ -88,11 +85,19 @@ function setLoading(loading, activeButton = null) {
   });
 }
 
+// MESSAGE
 function showMessage(text, isError = true) {
   message.textContent = text;
-  message.style.color = isError
-    ? "#e3bd88"
-    : "#b9c99b";
+  message.style.color = isError ? "#e3bd88" : "#b9c99b";
+}
+
+// REDIRECT AFTER SUCCESSFUL LOGIN
+function redirectUser() {
+  showMessage("Login successful! Redirecting...", false);
+
+  setTimeout(() => {
+    window.location.assign(REDIRECT_URL);
+  }, 1000);
 }
 
 // ERROR HANDLING
@@ -105,16 +110,16 @@ function showError(error) {
 
   const errors = {
     "auth/invalid-credential-or-provider-id":
-      "Facebook provider credentials are invalid. Check the Facebook App ID and App Secret in Firebase.",
+      "Facebook provider configuration is invalid. Check your Firebase Facebook credentials.",
 
     "auth/invalid-oauth-client-id":
       "Facebook App ID is incorrect.",
 
     "auth/unauthorized-domain":
-      "This domain is not authorized in Firebase Authentication.",
+      "This domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase.",
+      "This login method is not enabled in Firebase.",
 
     "auth/popup-closed-by-user":
       "Login was cancelled.",
@@ -123,7 +128,7 @@ function showError(error) {
       "Your browser blocked the login popup.",
 
     "auth/account-exists-with-different-credential":
-      "This email is already registered using another sign-in method.",
+      "This email is already registered using another sign-in method. Please use your original login method.",
 
     "auth/email-already-in-use":
       "This email is already registered. Please log in.",
@@ -141,18 +146,13 @@ function showError(error) {
       "Network error. Check your internet connection.",
 
     "auth/too-many-requests":
-      "Too many attempts. Please try again later."
+      "Too many attempts. Try again later."
   };
 
   showMessage(
     errors[error.code] ||
     `Something went wrong: ${error.code || error.message}`
   );
-}
-
-// REDIRECT
-function redirectUser() {
-  window.location.assign(REDIRECT_URL);
 }
 
 // EMAIL SIGN UP / LOGIN
@@ -206,7 +206,6 @@ async function handleEmailAuth(mode, activeButton) {
       );
     }
 
-    showMessage("Successful! Redirecting...", false);
     redirectUser();
 
   } catch (error) {
@@ -239,11 +238,6 @@ google.addEventListener("click", async event => {
 
     await signInWithPopup(auth, provider);
 
-    showMessage(
-      "Google login successful. Redirecting...",
-      false
-    );
-
     redirectUser();
 
   } catch (error) {
@@ -252,7 +246,7 @@ google.addEventListener("click", async event => {
   }
 });
 
-// FACEBOOK LOGIN - DIAGNOSTIC VERSION
+// FACEBOOK LOGIN
 facebook.addEventListener("click", async event => {
   event.preventDefault();
 
@@ -263,38 +257,19 @@ facebook.addEventListener("click", async event => {
     await authReady;
 
     const provider = new FacebookAuthProvider();
-
     provider.addScope("email");
 
-    console.log(
-      "Facebook provider ID:",
-      provider.providerId
-    );
-
-    console.log(
-      "Firebase project:",
-      firebaseConfig.projectId
-    );
-
-    const result = await signInWithPopup(
-      auth,
-      provider
-    );
+    const result = await signInWithPopup(auth, provider);
 
     console.log("Facebook login successful:", {
       uid: result.user.uid,
       provider: result.providerId
     });
 
-    showMessage(
-      "Facebook login successful. Redirecting...",
-      false
-    );
-
     redirectUser();
 
   } catch (error) {
-    console.error("FACEBOOK LOGIN DIAGNOSTICS:", {
+    console.error("Facebook login diagnostics:", {
       code: error.code,
       message: error.message,
       customData: error.customData
@@ -320,6 +295,4 @@ facebook.addEventListener("click", async event => {
   });
 });
 
-console.log(
-  "Atelier Vintage Authentication initialized."
-);
+console.log("Atelier Vintage Authentication initialized.");
