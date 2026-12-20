@@ -5,10 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d09">
+
 <title>Atelier Vintage | The Art of Time</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -44,14 +46,20 @@ button, input {
   grid-template-columns: 1.05fr .95fr;
 }
 
-/* IMAGE SIDE */
+/* VISUAL SIDE */
 
 .visual {
   position: relative;
   min-height: 100vh;
   overflow: hidden;
+
   background:
-    linear-gradient(180deg, rgba(12,8,5,.05), rgba(12,8,5,.25) 50%, rgba(12,8,5,.85)),
+    linear-gradient(
+      180deg,
+      rgba(12,8,5,.05),
+      rgba(12,8,5,.25) 50%,
+      rgba(12,8,5,.85)
+    ),
     url("https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1600&q=85")
     center/cover no-repeat;
 }
@@ -101,7 +109,7 @@ button, input {
   max-width: 330px;
 }
 
-/* AUTH SIDE */
+/* AUTH SECTION */
 
 .auth-section {
   min-height: 100vh;
@@ -109,8 +117,13 @@ button, input {
   align-items: center;
   justify-content: center;
   padding: 55px 35px;
+
   background:
-    radial-gradient(ellipse at 50% 0%, #302217 0%, transparent 55%),
+    radial-gradient(
+      ellipse at 50% 0%,
+      #302217 0%,
+      transparent 55%
+    ),
     var(--dark);
 }
 
@@ -121,8 +134,14 @@ button, input {
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* BRAND */
@@ -281,7 +300,7 @@ input:focus {
   cursor: pointer;
 }
 
-/* ACTIONS */
+/* ACTION BUTTONS */
 
 button.action {
   width: 100%;
@@ -307,7 +326,7 @@ button.action {
   transform: translateY(-2px);
 }
 
-#google {
+#google, #facebook {
   border: 1px solid #746047;
   background: transparent;
   color: #e8d7bd;
@@ -316,6 +335,11 @@ button.action {
 #google:hover {
   border-color: var(--gold);
   background: rgba(201,163,108,.06);
+}
+
+#facebook:hover {
+  border-color: #1877F2;
+  background: rgba(24,119,242,.07);
 }
 
 button:disabled {
@@ -332,7 +356,16 @@ button:disabled {
   font-size: 14px;
 }
 
-/* DIVIDER AND MESSAGE */
+.facebook-mark {
+  display: inline-block;
+  margin-right: 10px;
+  color: #1877F2;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* DIVIDER */
 
 .divider {
   display: flex;
@@ -351,6 +384,8 @@ button:disabled {
   height: 1px;
   background: var(--line);
 }
+
+/* MESSAGE */
 
 #message {
   min-height: 18px;
@@ -480,17 +515,27 @@ button:disabled {
 
 <div class="page">
 
+  <!-- VISUAL SIDE -->
+
   <section class="visual">
     <div class="visual-content">
       <p class="eyebrow">THE ART OF TIME</p>
-      <h2>Some things<br>are <em>timeless.</em></h2>
+
+      <h2>
+        Some things<br>
+        are <em>timeless.</em>
+      </h2>
+
       <p class="visual-description">
         A celebration of heritage, craftsmanship, and the enduring beauty of time.
       </p>
     </div>
   </section>
 
+  <!-- AUTHENTICATION SIDE -->
+
   <section class="auth-section">
+
     <div class="auth-container">
 
       <header class="logo">
@@ -507,17 +552,34 @@ button:disabled {
           <p id="formSubtitle">Begin your journey through time.</p>
         </div>
 
+        <!-- MODE SWITCH -->
+
         <div class="mode-switch">
-          <button class="mode-button" id="showSignIn" type="button">
+
+          <button
+            class="mode-button"
+            id="showSignIn"
+            type="button"
+          >
             SIGN IN
           </button>
-          <button class="mode-button active" id="showSignUp" type="button">
+
+          <button
+            class="mode-button active"
+            id="showSignUp"
+            type="button"
+          >
             CREATE ACCOUNT
           </button>
+
         </div>
 
+        <!-- EMAIL -->
+
         <div class="field">
+
           <label for="email">EMAIL ADDRESS</label>
+
           <input
             type="email"
             id="email"
@@ -525,11 +587,17 @@ button:disabled {
             autocomplete="email"
             required
           >
+
         </div>
 
+        <!-- PASSWORD -->
+
         <div class="field">
+
           <label for="password">PASSWORD</label>
+
           <div class="input-wrap">
+
             <input
               type="password"
               id="password"
@@ -538,17 +606,27 @@ button:disabled {
               autocomplete="new-password"
               required
             >
+
             <button
               type="button"
               class="password-toggle"
               id="togglePassword"
-            >SHOW</button>
+            >
+              SHOW
+            </button>
+
           </div>
+
         </div>
 
+        <!-- CONFIRM PASSWORD -->
+
         <div class="field" id="confirmField">
+
           <label for="confirmPassword">CONFIRM PASSWORD</label>
+
           <div class="input-wrap">
+
             <input
               type="password"
               id="confirmPassword"
@@ -557,13 +635,20 @@ button:disabled {
               autocomplete="new-password"
               required
             >
+
             <button
               type="button"
               class="password-toggle"
               id="toggleConfirm"
-            >SHOW</button>
+            >
+              SHOW
+            </button>
+
           </div>
+
         </div>
+
+        <!-- EMAIL AUTH BUTTONS -->
 
         <button class="action" id="signup" type="button">
           CREATE ACCOUNT
@@ -573,16 +658,37 @@ button:disabled {
           SIGN IN
         </button>
 
-        <div class="divider">or continue with</div>
+        <!-- SOCIAL LOGIN -->
+
+        <div class="divider">
+          or continue with
+        </div>
 
         <button class="action" id="google" type="button">
+
           <span class="google-mark">G</span>
           CONTINUE WITH GOOGLE
+
         </button>
 
-        <p id="message" role="status" aria-live="polite"></p>
+        <button class="action" id="facebook" type="button">
+
+          <span class="facebook-mark">f</span>
+          CONTINUE WITH FACEBOOK
+
+        </button>
+
+        <!-- STATUS MESSAGE -->
+
+        <p
+          id="message"
+          role="status"
+          aria-live="polite"
+        ></p>
 
       </main>
+
+      <!-- FOOTER -->
 
       <footer class="footer">
         Luxury. Heritage. Timeless.
@@ -596,40 +702,53 @@ button:disabled {
       </a>
 
     </div>
+
   </section>
 
 </div>
 
+<!-- UI INTERACTIONS -->
+
 <script>
 (() => {
+
   const signup = document.getElementById("signup");
   const login = document.getElementById("login");
+
   const showSignIn = document.getElementById("showSignIn");
   const showSignUp = document.getElementById("showSignUp");
 
   const title = document.getElementById("formTitle");
   const subtitle = document.getElementById("formSubtitle");
+
   const confirmField = document.getElementById("confirmField");
 
   const email = document.getElementById("email");
   const password = document.getElementById("password");
   const confirmPassword = document.getElementById("confirmPassword");
+
   const message = document.getElementById("message");
 
   let currentMode = "signup";
 
   function setMode(mode) {
+
     currentMode = mode;
+
     message.textContent = "";
 
     const isSignup = mode === "signup";
 
-    title.textContent = isSignup ? "Create Account" : "Welcome Back";
+    title.textContent = isSignup
+      ? "Create Account"
+      : "Welcome Back";
+
     subtitle.textContent = isSignup
       ? "Begin your journey through time."
       : "Sign in to continue your journey.";
 
     confirmField.hidden = !isSignup;
+
     confirmPassword.required = isSignup;
 
     signup.hidden = !isSignup;
@@ -638,56 +757,65 @@ button:disabled {
     showSignUp.classList.toggle("active", isSignup);
     showSignIn.classList.toggle("active", !isSignup);
 
-    password.autocomplete = isSignup ? "new-password" : "current-password";
+    password.autocomplete = isSignup
+      ? "new-password"
+      : "current-password";
 
     password.value = "";
     confirmPassword.value = "";
 
-    document.getElementById("togglePassword").textContent = "SHOW";
-    document.getElementById("toggleConfirm").textContent = "SHOW";
     password.type = "password";
     confirmPassword.type = "password";
+
+    document.getElementById("togglePassword").textContent = "SHOW";
+    document.getElementById("toggleConfirm").textContent = "SHOW";
+
   }
 
-  showSignIn.addEventListener("click", () => setMode("login"));
-  showSignUp.addEventListener("click", () => setMode("signup"));
+  showSignIn.addEventListener("click", () => {
+    setMode("login");
+  });
+
+  showSignUp.addEventListener("click", () => {
+    setMode("signup");
+  });
 
   function toggleVisibility(input, button) {
+
     const showing = input.type === "text";
+
     input.type = showing ? "password" : "text";
+
     button.textContent = showing ? "SHOW" : "HIDE";
+
   }
 
-  document.getElementById("togglePassword").addEventListener("click", () => {
-    toggleVisibility(password, document.getElementById("togglePassword"));
-  });
+  document.getElementById("togglePassword")
+    .addEventListener("click", () => {
 
-  document.getElementById("toggleConfirm").addEventListener("click", () => {
-    toggleVisibility(confirmPassword, document.getElementById("toggleConfirm"));
-  });
+      toggleVisibility(
+        password,
+        document.getElementById("togglePassword")
+      );
 
-  // Validate confirmation before the existing Firebase signup handler runs.
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest("#signup") || currentMode !== "signup") return;
+    });
 
-    if (!email.value.trim()) {
-      message.textContent = "Please enter your email address.";
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
+  document.getElementById("toggleConfirm")
+    .addEventListener("click", () => {
 
-    if (password.value !== confirmPassword.value) {
-      message.textContent = "Your passwords do not match. Please try again.";
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      confirmPassword.focus();
-    }
-  }, true);
+      toggleVisibility(
+        confirmPassword,
+        document.getElementById("toggleConfirm")
+      );
+
+    });
 
   setMode("signup");
+
 })();
 </script>
+
+<!-- FIREBASE AUTHENTICATION -->
 
 <script type="module" src="auth.js"></script>
 
