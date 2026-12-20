@@ -78,6 +78,7 @@ buttons.forEach(button => {
 function setLoading(loading, activeButton = null) {
   buttons.forEach(button => {
     button.disabled = loading;
+
     button.textContent =
       button === activeButton && loading
         ? "PLEASE WAIT..."
@@ -236,6 +237,10 @@ google.addEventListener("click", async event => {
 
     const provider = new GoogleAuthProvider();
 
+    provider.setCustomParameters({
+      prompt: "select_account"
+    });
+
     await signInWithPopup(auth, provider);
 
     redirectUser();
@@ -257,7 +262,13 @@ facebook.addEventListener("click", async event => {
     await authReady;
 
     const provider = new FacebookAuthProvider();
+
     provider.addScope("email");
+
+    // Request Facebook login confirmation
+    provider.setCustomParameters({
+      auth_type: "rerequest"
+    });
 
     const result = await signInWithPopup(auth, provider);
 
@@ -269,7 +280,7 @@ facebook.addEventListener("click", async event => {
     redirectUser();
 
   } catch (error) {
-    console.error("Facebook login diagnostics:", {
+    console.error("Facebook Login Diagnostics:", {
       code: error.code,
       message: error.message,
       customData: error.customData
