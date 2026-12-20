@@ -7,14 +7,16 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  FacebookAuthProvider,
   GoogleAuthProvider,
   signInWithPopup,
   setPersistence,
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIG
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
+
 const firebaseConfig = {
   apiKey: "AIzaSyBlJI9zzsYCzgZIcGUVf7PzO_41qO-8ehc",
   authDomain: "atelier-vintage.firebaseapp.com",
@@ -32,11 +34,17 @@ const authReady = setPersistence(
   browserLocalPersistence
 );
 
-// LANDING PAGE
+// ==========================================
+// REDIRECT URL
+// ==========================================
+
 const REDIRECT_URL =
   "https://sites.google.com/view/direkejdcellona/home";
 
+// ==========================================
 // HTML ELEMENTS
+// ==========================================
+
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
@@ -46,7 +54,10 @@ const message = document.getElementById("message");
 const signup = document.getElementById("signup");
 const login = document.getElementById("login");
 const google = document.getElementById("google");
-const facebook = document.getElementById("facebook");
+
+// ==========================================
+// CHECK REQUIRED ELEMENTS
+// ==========================================
 
 const required = {
   email,
@@ -56,8 +67,7 @@ const required = {
   message,
   signup,
   login,
-  google,
-  facebook
+  google
 };
 
 const missing = Object.entries(required)
@@ -65,11 +75,16 @@ const missing = Object.entries(required)
   .map(([name]) => name);
 
 if (missing.length) {
-  throw new Error("Missing HTML elements: " + missing.join(", "));
+  throw new Error(
+    "Missing HTML elements: " + missing.join(", ")
+  );
 }
 
+// ==========================================
 // BUTTON MANAGEMENT
-const buttons = [signup, login, google, facebook];
+// ==========================================
+
+const buttons = [signup, login, google];
 
 buttons.forEach(button => {
   button.dataset.originalText = button.textContent.trim();
@@ -86,36 +101,44 @@ function setLoading(loading, activeButton = null) {
   });
 }
 
+// ==========================================
 // MESSAGE
+// ==========================================
+
 function showMessage(text, isError = true) {
   message.textContent = text;
-  message.style.color = isError ? "#e3bd88" : "#b9c99b";
+
+  message.style.color = isError
+    ? "#e3bd88"
+    : "#b9c99b";
 }
 
-// REDIRECT AFTER SUCCESSFUL LOGIN
+// ==========================================
+// REDIRECT
+// ==========================================
+
 function redirectUser() {
-  showMessage("Login successful! Redirecting...", false);
+  showMessage(
+    "Login successful! Redirecting...",
+    false
+  );
 
   setTimeout(() => {
     window.location.assign(REDIRECT_URL);
   }, 1000);
 }
 
+// ==========================================
 // ERROR HANDLING
+// ==========================================
+
 function showError(error) {
   console.error("Authentication error:", {
     code: error.code,
-    message: error.message,
-    customData: error.customData
+    message: error.message
   });
 
   const errors = {
-    "auth/invalid-credential-or-provider-id":
-      "Facebook provider configuration is invalid. Check your Firebase Facebook credentials.",
-
-    "auth/invalid-oauth-client-id":
-      "Facebook App ID is incorrect.",
-
     "auth/unauthorized-domain":
       "This domain is not authorized in Firebase.",
 
@@ -156,7 +179,10 @@ function showError(error) {
   );
 }
 
+// ==========================================
 // EMAIL SIGN UP / LOGIN
+// ==========================================
+
 async function handleEmailAuth(mode, activeButton) {
   const userEmail = email.value.trim();
   const userPassword = password.value;
@@ -191,6 +217,7 @@ async function handleEmailAuth(mode, activeButton) {
 
   try {
     setLoading(true, activeButton);
+
     await authReady;
 
     if (mode === "signup") {
@@ -215,22 +242,36 @@ async function handleEmailAuth(mode, activeButton) {
   }
 }
 
+// ==========================================
+// SIGN UP BUTTON
+// ==========================================
+
 signup.addEventListener("click", event => {
   event.preventDefault();
+
   handleEmailAuth("signup", signup);
 });
 
+// ==========================================
+// LOGIN BUTTON
+// ==========================================
+
 login.addEventListener("click", event => {
   event.preventDefault();
+
   handleEmailAuth("login", login);
 });
 
+// ==========================================
 // GOOGLE LOGIN
+// ==========================================
+
 google.addEventListener("click", async event => {
   event.preventDefault();
 
   try {
     showMessage("");
+
     setLoading(true, google);
 
     await authReady;
@@ -246,40 +287,6 @@ google.addEventListener("click", async event => {
     redirectUser();
 
   } catch (error) {
-    showError(error);
-    setLoading(false);
-  }
-});
-
-
- // FACEBOOK LOGIN
-facebook.addEventListener("click", async event => {
-  event.preventDefault();
-
-  try {
-    showMessage("");
-    setLoading(true, facebook);
-
-    await authReady;
-
-    const provider = new FacebookAuthProvider();
-
-    provider.addScope("email");
-
-    // Request Facebook account selection
-    provider.setCustomParameters({
-      auth_type: "reauthenticate"
-    });
-
-    const result = await signInWithPopup(auth, provider);
-
-    console.log("Facebook login successful:", result.user.uid);
-
-    redirectUser();
-
-  } catch (error) {
-    console.error("Facebook Login Error:", error);
-
     showError(error);
     setLoading(false);
   }
