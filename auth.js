@@ -68,7 +68,7 @@ const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
 // ==========================================
-// CHECK REQUIRED HTML ELEMENTS
+// VERIFY HTML ELEMENTS
 // ==========================================
 
 const requiredElements = {
@@ -88,10 +88,7 @@ const missingElements = Object.entries(requiredElements)
   .map(([name]) => name);
 
 if (missingElements.length > 0) {
-  console.error(
-    "Missing HTML elements:",
-    missingElements.join(", ")
-  );
+  console.error("Missing HTML elements:", missingElements);
 
   throw new Error(
     "Atelier Vintage: Missing HTML elements: " +
@@ -103,12 +100,7 @@ if (missingElements.length > 0) {
 // BUTTON MANAGEMENT
 // ==========================================
 
-const buttons = [
-  signup,
-  login,
-  google,
-  facebook
-];
+const buttons = [signup, login, google, facebook];
 
 buttons.forEach(button => {
   button.dataset.originalText = button.textContent.trim();
@@ -136,14 +128,11 @@ function showMessage(text, isError = true) {
 }
 
 function showError(error) {
-  console.error(
-    "Atelier Vintage Authentication Error:",
-    error
-  );
+  console.error("Atelier Vintage Authentication Error:", error);
 
   const errors = {
     "auth/email-already-in-use":
-      "This email is already registered.",
+      "This email is already registered. Please sign in.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
@@ -176,7 +165,7 @@ function showError(error) {
       "Network error. Please check your connection.",
 
     "auth/account-exists-with-different-credential":
-      "An account already exists with this email. Try your original sign-in method.",
+      "An account already exists with this email. Sign in using your original method.",
 
     "auth/invalid-oauth-client-id":
       "Please check your Facebook App ID configuration.",
@@ -185,7 +174,10 @@ function showError(error) {
       "Another sign-in popup is already open.",
 
     "auth/too-many-requests":
-      "Too many attempts. Please try again later."
+      "Too many attempts. Please try again later.",
+
+    "auth/operation-not-supported-in-this-environment":
+      "This browser environment does not support this sign-in method."
   };
 
   showMessage(
@@ -217,6 +209,12 @@ async function handleEmailAuth(mode, activeButton) {
   }
 
   if (mode === "signup") {
+    if (!confirmPassword.value) {
+      showMessage("Please confirm your password.");
+      confirmPassword.focus();
+      return;
+    }
+
     if (userPassword !== confirmPassword.value) {
       showMessage("Your passwords do not match.");
       confirmPassword.focus();
@@ -257,7 +255,7 @@ async function handleEmailAuth(mode, activeButton) {
 }
 
 // ==========================================
-// SIGN UP BUTTON
+// EMAIL SIGN UP
 // ==========================================
 
 signup.addEventListener("click", event => {
@@ -266,7 +264,7 @@ signup.addEventListener("click", event => {
 });
 
 // ==========================================
-// LOGIN BUTTON
+// EMAIL LOGIN
 // ==========================================
 
 login.addEventListener("click", event => {
@@ -275,7 +273,7 @@ login.addEventListener("click", event => {
 });
 
 // ==========================================
-// GOOGLE SIGN IN
+// GOOGLE LOGIN
 // ==========================================
 
 google.addEventListener("click", async event => {
@@ -305,7 +303,7 @@ google.addEventListener("click", async event => {
 });
 
 // ==========================================
-// FACEBOOK SIGN IN
+// FACEBOOK LOGIN
 // ==========================================
 
 facebook.addEventListener("click", async event => {
@@ -319,8 +317,6 @@ facebook.addEventListener("click", async event => {
 
     const provider = new FacebookAuthProvider();
 
-    // Request a fresh Facebook login flow.
-    // This does not guarantee an account picker.
     provider.setCustomParameters({
       auth_type: "login"
     });
@@ -363,5 +359,5 @@ facebook.addEventListener("click", async event => {
 // ==========================================
 
 console.log(
-  "Atelier Vintage Firebase Authentication loaded."
+  "Atelier Vintage Firebase Authentication loaded successfully."
 );
