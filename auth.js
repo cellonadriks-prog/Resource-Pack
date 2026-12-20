@@ -1,5 +1,7 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -11,6 +13,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // FIREBASE CONFIG
+
 const firebaseConfig = {
   apiKey: "AIzaSyBlJI9zzsYCzgZIcGUVf7PzO_41qO-8ehc",
   authDomain: "atelier-vintage.firebaseapp.com",
@@ -21,12 +24,16 @@ const firebaseConfig = {
 };
 
 // INITIALIZE FIREBASE
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 // ELEMENTS
+
 const email = document.getElementById("email");
 const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+
 const message = document.getElementById("message");
 
 const signup = document.getElementById("signup");
@@ -34,70 +41,151 @@ const login = document.getElementById("login");
 const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
-const REDIRECT_URL = "https://sites.google.com/view/direkejdcellona/home";
+const REDIRECT_URL =
+  "https://sites.google.com/view/direkejdcellona/home";
 
-const buttons = [signup, login, google, facebook].filter(Boolean);
+const buttons = [
+  signup,
+  login,
+  google,
+  facebook
+];
+
+// SAVE ORIGINAL BUTTON TEXT
+
+buttons.forEach(button => {
+  button.dataset.originalText = button.textContent.trim();
+});
 
 // FRIENDLY ERROR MESSAGES
+
 function showError(error) {
+
+  console.error("Firebase Authentication:", error);
+
   const errors = {
-    "auth/email-already-in-use": "This email is already registered.",
-    "auth/invalid-email": "Please enter a valid email address.",
-    "auth/weak-password": "Password must be at least 6 characters.",
-    "auth/invalid-credential": "Incorrect email or password.",
-    "auth/user-not-found": "No account found with this email.",
-    "auth/wrong-password": "Incorrect password.",
-    "auth/popup-closed-by-user": "Sign-in was cancelled.",
-    "auth/account-exists-with-different-credential":
-      "An account already exists with this email. Please sign in using your original method.",
+
+    "auth/email-already-in-use":
+      "This email is already registered.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Password must be at least 6 characters.",
+
+    "auth/invalid-credential":
+      "Incorrect email or password.",
+
+    "auth/user-not-found":
+      "No account found with this email.",
+
+    "auth/wrong-password":
+      "Incorrect password.",
+
+    "auth/popup-closed-by-user":
+      "Sign-in was cancelled.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the sign-in popup. Please allow popups.",
+
     "auth/unauthorized-domain":
       "This domain is not authorized in Firebase.",
+
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase."
+      "This sign-in method is not enabled in Firebase.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with this email. Please use your original sign-in method.",
+
+    "auth/network-request-failed":
+      "Network error. Please check your internet connection.",
+
+    "auth/invalid-oauth-client-id":
+      "Check your Facebook App ID configuration."
+
   };
 
   message.textContent =
-    errors[error.code] || "Something went wrong. Please try again.";
+    errors[error.code] ||
+    "Something went wrong. Please try again.";
+
 }
 
 // LOADING STATE
-function setLoading(loading, activeButton, originalText) {
+
+function setLoading(loading, activeButton) {
+
   buttons.forEach(button => {
     button.disabled = loading;
   });
 
-  activeButton.textContent = loading ? "Please wait..." : originalText;
+  activeButton.textContent = loading
+    ? "PLEASE WAIT..."
+    : activeButton.dataset.originalText;
+
 }
 
-// SIGN UP
+// EMAIL SIGN UP
+
 signup.addEventListener("click", async () => {
-  const originalText = signup.textContent;
+
+  const userEmail = email.value.trim();
+  const userPassword = password.value;
+
+  if (!userEmail) {
+    message.textContent = "Please enter your email address.";
+    email.focus();
+    return;
+  }
+
+  if (!userPassword) {
+    message.textContent = "Please enter your password.";
+    password.focus();
+    return;
+  }
+
+  if (userPassword !== confirmPassword.value) {
+    message.textContent =
+      "Your passwords do not match. Please try again.";
+
+    confirmPassword.focus();
+    return;
+  }
 
   try {
+
     message.textContent = "";
-    setLoading(true, signup, originalText);
+
+    setLoading(true, signup);
 
     await createUserWithEmailAndPassword(
       auth,
-      email.value.trim(),
-      password.value
+      userEmail,
+      userPassword
     );
 
     window.location.href = REDIRECT_URL;
 
   } catch (error) {
+
     showError(error);
-    setLoading(false, signup, originalText);
+
+    setLoading(false, signup);
+
   }
+
 });
 
-// LOGIN
+// EMAIL LOGIN
+
 login.addEventListener("click", async () => {
-  const originalText = login.textContent;
 
   try {
+
     message.textContent = "";
-    setLoading(true, login, originalText);
+
+    setLoading(true, login);
 
     await signInWithEmailAndPassword(
       auth,
@@ -108,18 +196,24 @@ login.addEventListener("click", async () => {
     window.location.href = REDIRECT_URL;
 
   } catch (error) {
+
     showError(error);
-    setLoading(false, login, originalText);
+
+    setLoading(false, login);
+
   }
+
 });
 
-// GOOGLE SIGN IN
+// GOOGLE LOGIN
+
 google.addEventListener("click", async () => {
-  const originalText = google.textContent;
 
   try {
+
     message.textContent = "";
-    setLoading(true, google, originalText);
+
+    setLoading(true, google);
 
     const provider = new GoogleAuthProvider();
 
@@ -128,18 +222,24 @@ google.addEventListener("click", async () => {
     window.location.href = REDIRECT_URL;
 
   } catch (error) {
+
     showError(error);
-    setLoading(false, google, originalText);
+
+    setLoading(false, google);
+
   }
+
 });
 
-// FACEBOOK SIGN IN
+// FACEBOOK LOGIN
+
 facebook.addEventListener("click", async () => {
-  const originalText = facebook.textContent;
 
   try {
+
     message.textContent = "";
-    setLoading(true, facebook, originalText);
+
+    setLoading(true, facebook);
 
     const provider = new FacebookAuthProvider();
 
@@ -148,7 +248,11 @@ facebook.addEventListener("click", async () => {
     window.location.href = REDIRECT_URL;
 
   } catch (error) {
+
     showError(error);
-    setLoading(false, facebook, originalText);
+
+    setLoading(false, facebook);
+
   }
+
 });
