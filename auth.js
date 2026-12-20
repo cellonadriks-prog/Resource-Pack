@@ -251,7 +251,8 @@ google.addEventListener("click", async event => {
   }
 });
 
-// FACEBOOK LOGIN
+
+ // FACEBOOK LOGIN
 facebook.addEventListener("click", async event => {
   event.preventDefault();
 
@@ -265,45 +266,21 @@ facebook.addEventListener("click", async event => {
 
     provider.addScope("email");
 
-    // Request Facebook login confirmation
+    // Request Facebook account selection
     provider.setCustomParameters({
-      auth_type: "rerequest"
+      auth_type: "reauthenticate"
     });
 
     const result = await signInWithPopup(auth, provider);
 
-    console.log("Facebook login successful:", {
-      uid: result.user.uid,
-      provider: result.providerId
-    });
+    console.log("Facebook login successful:", result.user.uid);
 
     redirectUser();
 
   } catch (error) {
-    console.error("Facebook Login Diagnostics:", {
-      code: error.code,
-      message: error.message,
-      customData: error.customData
-    });
+    console.error("Facebook Login Error:", error);
 
     showError(error);
     setLoading(false);
   }
 });
-
-// ENTER KEY SUPPORT
-[email, password, confirmPassword].forEach(input => {
-  input.addEventListener("keydown", event => {
-    if (event.key !== "Enter") return;
-
-    event.preventDefault();
-
-    if (confirmField.hidden) {
-      login.click();
-    } else {
-      signup.click();
-    }
-  });
-});
-
-console.log("Atelier Vintage Authentication initialized.");
