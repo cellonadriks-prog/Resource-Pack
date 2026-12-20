@@ -9,15 +9,16 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   FacebookAuthProvider,
-  signInWithPopup
+  signInWithRedirect,
+  getRedirectResult
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// ==========================================
+// ========================================
 // FIREBASE CONFIGURATION
-// ==========================================
+// ========================================
 
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
+  apiKey: "AIzaSyBlJI9zzsYCzgZIcGUVf7PzO_41qO-8ehc",
   authDomain: "atelier-vintage.firebaseapp.com",
   projectId: "atelier-vintage",
   storageBucket: "atelier-vintage.firebasestorage.app",
@@ -25,16 +26,23 @@ const firebaseConfig = {
   appId: "1:514378719746:web:79a8a816233c6a8c08fd1b"
 };
 
-// ==========================================
+// ========================================
 // INITIALIZE FIREBASE
-// ==========================================
+// ========================================
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// ==========================================
-// ELEMENTS
-// ==========================================
+// ========================================
+// LANDING PAGE REDIRECT
+// ========================================
+
+const REDIRECT_URL =
+  "https://sites.google.com/view/direkejdcellona/home";
+
+// ========================================
+// HTML ELEMENTS
+// ========================================
 
 const email = document.getElementById("email");
 const password = document.getElementById("password");
@@ -47,25 +55,11 @@ const login = document.getElementById("login");
 const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
-// ==========================================
-// REDIRECT DESTINATION
-// ==========================================
+// ========================================
+// BUTTON SETUP
+// ========================================
 
-const REDIRECT_URL =
-  "https://sites.google.com/view/direkejdcellona/home";
-
-// ==========================================
-// BUTTONS
-// ==========================================
-
-const buttons = [
-  signup,
-  login,
-  google,
-  facebook
-];
-
-// Save original button labels
+const buttons = [signup, login, google, facebook];
 
 buttons.forEach(button => {
   if (button) {
@@ -73,9 +67,27 @@ buttons.forEach(button => {
   }
 });
 
-// ==========================================
+// ========================================
+// LOADING STATE
+// ========================================
+
+function setLoading(loading, activeButton) {
+
+  buttons.forEach(button => {
+    if (button) button.disabled = loading;
+  });
+
+  if (activeButton) {
+    activeButton.textContent = loading
+      ? "PLEASE WAIT..."
+      : activeButton.dataset.originalText;
+  }
+
+}
+
+// ========================================
 // ERROR HANDLING
-// ==========================================
+// ========================================
 
 function showError(error) {
 
@@ -101,23 +113,17 @@ function showError(error) {
     "auth/wrong-password":
       "Incorrect password.",
 
-    "auth/popup-closed-by-user":
-      "Sign-in was cancelled.",
-
-    "auth/popup-blocked":
-      "Your browser blocked the sign-in popup. Please allow popups.",
-
     "auth/unauthorized-domain":
       "This domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
       "This sign-in method is not enabled in Firebase.",
 
-    "auth/account-exists-with-different-credential":
-      "An account already exists with this email. Please use your original sign-in method.",
-
     "auth/network-request-failed":
-      "Network error. Please check your internet connection.",
+      "Network error. Please check your connection.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with this email. Use your original sign-in method.",
 
     "auth/invalid-oauth-client-id":
       "Check your Facebook App ID configuration."
@@ -132,29 +138,9 @@ function showError(error) {
 
 }
 
-// ==========================================
-// LOADING STATE
-// ==========================================
-
-function setLoading(loading, activeButton) {
-
-  buttons.forEach(button => {
-    if (button) {
-      button.disabled = loading;
-    }
-  });
-
-  if (activeButton) {
-    activeButton.textContent = loading
-      ? "PLEASE WAIT..."
-      : activeButton.dataset.originalText;
-  }
-
-}
-
-// ==========================================
+// ========================================
 // EMAIL SIGN UP
-// ==========================================
+// ========================================
 
 signup.addEventListener("click", async () => {
 
@@ -174,9 +160,7 @@ signup.addEventListener("click", async () => {
   }
 
   if (userPassword !== confirmPassword.value) {
-    message.textContent =
-      "Your passwords do not match. Please try again.";
-
+    message.textContent = "Your passwords do not match.";
     confirmPassword.focus();
     return;
   }
@@ -184,7 +168,6 @@ signup.addEventListener("click", async () => {
   try {
 
     message.textContent = "";
-
     setLoading(true, signup);
 
     await createUserWithEmailAndPassword(
@@ -193,28 +176,26 @@ signup.addEventListener("click", async () => {
       userPassword
     );
 
-    window.location.href = REDIRECT_URL;
+    window.location.replace(REDIRECT_URL);
 
   } catch (error) {
 
     showError(error);
-
     setLoading(false, signup);
 
   }
 
 });
 
-// ==========================================
+// ========================================
 // EMAIL LOGIN
-// ==========================================
+// ========================================
 
 login.addEventListener("click", async () => {
 
   try {
 
     message.textContent = "";
-
     setLoading(true, login);
 
     await signInWithEmailAndPassword(
@@ -223,73 +204,101 @@ login.addEventListener("click", async () => {
       password.value
     );
 
-    window.location.href = REDIRECT_URL;
+    window.location.replace(REDIRECT_URL);
 
   } catch (error) {
 
     showError(error);
-
     setLoading(false, login);
 
   }
 
 });
 
-// ==========================================
-// GOOGLE LOGIN
-// ==========================================
+// ========================================
+// GOOGLE SIGN IN
+// ========================================
 
 google.addEventListener("click", async () => {
 
   try {
 
     message.textContent = "";
-
     setLoading(true, google);
 
     const provider = new GoogleAuthProvider();
 
-    await signInWithPopup(auth, provider);
-
-    window.location.href = REDIRECT_URL;
+    await signInWithRedirect(auth, provider);
 
   } catch (error) {
 
     showError(error);
-
     setLoading(false, google);
 
   }
 
 });
 
-// ==========================================
-// FACEBOOK LOGIN
-// ==========================================
+// ========================================
+// FACEBOOK SIGN IN
+// ========================================
 
 facebook.addEventListener("click", async () => {
 
   try {
 
     message.textContent = "";
-
     setLoading(true, facebook);
 
     const provider = new FacebookAuthProvider();
 
-    await signInWithPopup(auth, provider);
-
-    // Redirect after successful Facebook authentication
-
-    window.location.href = REDIRECT_URL;
+    await signInWithRedirect(auth, provider);
 
   } catch (error) {
 
     showError(error);
-
     setLoading(false, facebook);
 
   }
 
 });
+
+// ========================================
+// HANDLE AUTHENTICATION REDIRECT
+// ========================================
+
+async function checkRedirectResult() {
+
+  try {
+
+    const result = await getRedirectResult(auth);
+
+    if (result && result.user) {
+
+      window.location.replace(REDIRECT_URL);
+
+    }
+
+  } catch (error) {
+
+    showError(error);
+
+    buttons.forEach(button => {
+
+      if (button) {
+        button.disabled = false;
+        button.textContent = button.dataset.originalText;
+      }
+
+    });
+
+  }
+
+}
+
+// ========================================
+// CHECK REDIRECT RESULT ON PAGE LOAD
+// ========================================
+
+checkRedirectResult();
 ```
