@@ -1,4 +1,4 @@
-```javascript
+
 // ==========================================
 // ATELIER VINTAGE
 // FIREBASE AUTHENTICATION
@@ -19,7 +19,6 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-
 // ==========================================
 // FIREBASE CONFIGURATION
 // ==========================================
@@ -33,7 +32,6 @@ const firebaseConfig = {
   appId: "1:514378719746:web:79a8a816233c6a8c08fd1b"
 };
 
-
 // ==========================================
 // INITIALIZE FIREBASE
 // ==========================================
@@ -41,14 +39,17 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+const authReady = setPersistence(
+  auth,
+  browserLocalPersistence
+);
 
 // ==========================================
-// REDIRECT DESTINATION
+// REDIRECT
 // ==========================================
 
 const REDIRECT_URL =
   "https://sites.google.com/view/direkejdcellona/home";
-
 
 // ==========================================
 // HTML ELEMENTS
@@ -58,6 +59,7 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
 
+const confirmField = document.getElementById("confirmField");
 const message = document.getElementById("message");
 
 const signup = document.getElementById("signup");
@@ -65,26 +67,37 @@ const login = document.getElementById("login");
 const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
-
 // ==========================================
-// CHECK HTML ELEMENTS
+// CHECK REQUIRED ELEMENTS
 // ==========================================
 
-if (
-  !email ||
-  !password ||
-  !confirmPassword ||
-  !message ||
-  !signup ||
-  !login ||
-  !google ||
-  !facebook
-) {
+const requiredElements = {
+  email,
+  password,
+  confirmPassword,
+  confirmField,
+  message,
+  signup,
+  login,
+  google,
+  facebook
+};
+
+const missingElements = Object.entries(requiredElements)
+  .filter(([, element]) => !element)
+  .map(([name]) => name);
+
+if (missingElements.length > 0) {
+  console.error(
+    "Missing HTML elements:",
+    missingElements.join(", ")
+  );
+
   throw new Error(
-    "Atelier Vintage: One or more HTML elements are missing. Check your element IDs."
+    "Atelier Vintage: Missing HTML elements: " +
+    missingElements.join(", ")
   );
 }
-
 
 // ==========================================
 // BUTTON MANAGEMENT
@@ -101,29 +114,31 @@ buttons.forEach(button => {
   button.dataset.originalText = button.textContent.trim();
 });
 
-function setLoading(loading, activeButton) {
-
+function setLoading(isLoading, activeButton = null) {
   buttons.forEach(button => {
-    button.disabled = loading;
+    button.disabled = isLoading;
+
+    if (button === activeButton) {
+      button.textContent = isLoading
+        ? "PLEASE WAIT..."
+        : button.dataset.originalText;
+    }
   });
-
-  activeButton.textContent = loading
-    ? "PLEASE WAIT..."
-    : activeButton.dataset.originalText;
-
 }
 
+// ==========================================
+// MESSAGE HANDLING
+// ==========================================
 
-// ==========================================
-// ERROR HANDLING
-// ==========================================
+function showMessage(text, isError = true) {
+  message.textContent = text;
+  message.style.color = isError ? "#e3bd88" : "#b9c99b";
+}
 
 function showError(error) {
-
-  console.error("Atelier Vintage Auth Error:", error);
+  console.error("Atelier Vintage Authentication Error:", error);
 
   const errors = {
-
     "auth/email-already-in-use":
       "This email is already registered.",
 
@@ -131,7 +146,7 @@ function showError(error) {
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Password must be at least 6 characters.",
+      "Your password must be at least 6 characters.",
 
     "auth/invalid-credential":
       "Incorrect email or password.",
@@ -143,146 +158,125 @@ function showError(error) {
       "Incorrect password.",
 
     "auth/popup-closed-by-user":
-      "Login was cancelled.",
+      "Sign-in was cancelled.",
 
     "auth/popup-blocked":
-      "Your browser blocked the login popup. Allow popups and try again.",
+      "Your browser blocked the sign-in popup. Allow popups and try again.",
 
     "auth/unauthorized-domain":
       "This website domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "This login method is not enabled in Firebase.",
+      "This sign-in method is not enabled in Firebase.",
 
     "auth/network-request-failed":
-      "Network error. Check your internet connection.",
+      "Network error. Please check your connection.",
 
     "auth/account-exists-with-different-credential":
-      "An account already exists with this email. Use your original login method.",
+      "An account already exists with this email. Try your original sign-in method.",
 
     "auth/invalid-oauth-client-id":
-      "Facebook App ID configuration is incorrect.",
+      "Please check your Facebook App ID configuration.",
 
     "auth/cancelled-popup-request":
-      "Another login popup is already open."
+      "Another sign-in popup is already open.",
 
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later."
   };
 
-  message.textContent =
+  showMessage(
     errors[error.code] ||
-    `Login failed: ${error.code || error.message}`;
-
+    `Something went wrong: ${error.code || error.message}`
+  );
 }
 
-
 // ==========================================
-// AUTHENTICATION INITIALIZATION
-// ==========================================
-
-const authReady = setPersistence(
-  auth,
-  browserLocalPersistence
-);
-
-
-// ==========================================
-// EMAIL SIGN UP
+// EMAIL SIGN UP / LOGIN
 // ==========================================
 
-signup.addEventListener("click", async (event) => {
-
-  event.preventDefault();
-
+async function handleEmailAuth(mode, activeButton) {
   const userEmail = email.value.trim();
   const userPassword = password.value;
 
+  showMessage("");
+
   if (!userEmail) {
-    message.textContent = "Please enter your email.";
+    showMessage("Please enter your email address.");
     email.focus();
     return;
   }
 
   if (!userPassword) {
-    message.textContent = "Please enter your password.";
+    showMessage("Please enter your password.");
     password.focus();
     return;
   }
 
-  if (userPassword !== confirmPassword.value) {
-    message.textContent = "Passwords do not match.";
-    confirmPassword.focus();
-    return;
+  if (mode === "signup") {
+    if (userPassword !== confirmPassword.value) {
+      showMessage("Your passwords do not match.");
+      confirmPassword.focus();
+      return;
+    }
   }
 
   try {
-
-    message.textContent = "";
-    setLoading(true, signup);
+    setLoading(true, activeButton);
 
     await authReady;
 
-    await createUserWithEmailAndPassword(
-      auth,
-      userEmail,
-      userPassword
-    );
+    if (mode === "signup") {
+      await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
+    } else {
+      await signInWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
+    }
+
+    showMessage("Authentication successful. Redirecting...", false);
 
     window.location.assign(REDIRECT_URL);
 
   } catch (error) {
-
     showError(error);
-    setLoading(false, signup);
-
+    setLoading(false, activeButton);
   }
-
-});
-
+}
 
 // ==========================================
-// EMAIL LOGIN
+// SIGN UP BUTTON
 // ==========================================
 
-login.addEventListener("click", async (event) => {
-
+signup.addEventListener("click", (event) => {
   event.preventDefault();
-
-  try {
-
-    message.textContent = "";
-    setLoading(true, login);
-
-    await authReady;
-
-    await signInWithEmailAndPassword(
-      auth,
-      email.value.trim(),
-      password.value
-    );
-
-    window.location.assign(REDIRECT_URL);
-
-  } catch (error) {
-
-    showError(error);
-    setLoading(false, login);
-
-  }
-
+  handleEmailAuth("signup", signup);
 });
 
+// ==========================================
+// LOGIN BUTTON
+// ==========================================
+
+login.addEventListener("click", (event) => {
+  event.preventDefault();
+  handleEmailAuth("login", login);
+});
 
 // ==========================================
-// GOOGLE LOGIN
+// GOOGLE SIGN IN
 // ==========================================
 
 google.addEventListener("click", async (event) => {
-
   event.preventDefault();
 
   try {
-
-    message.textContent = "";
+    showMessage("");
     setLoading(true, google);
 
     await authReady;
@@ -291,57 +285,63 @@ google.addEventListener("click", async (event) => {
 
     await signInWithPopup(auth, provider);
 
+    showMessage("Google sign-in successful. Redirecting...", false);
+
     window.location.assign(REDIRECT_URL);
 
   } catch (error) {
-
     showError(error);
     setLoading(false, google);
-
   }
-
 });
 
-
 // ==========================================
-// FACEBOOK LOGIN
+// FACEBOOK SIGN IN
 // ==========================================
 
 facebook.addEventListener("click", async (event) => {
-
   event.preventDefault();
 
   try {
-
-    message.textContent = "";
+    showMessage("");
     setLoading(true, facebook);
 
     await authReady;
 
     const provider = new FacebookAuthProvider();
 
-    const result = await signInWithPopup(
-      auth,
-      provider
-    );
+    await signInWithPopup(auth, provider);
 
-    if (result.user) {
+    showMessage("Facebook sign-in successful. Redirecting...", false);
 
-      window.location.assign(REDIRECT_URL);
-
-    }
+    window.location.assign(REDIRECT_URL);
 
   } catch (error) {
-
     showError(error);
     setLoading(false, facebook);
-
   }
-
 });
 
+// ==========================================
+// ENTER KEY SUPPORT
+// ==========================================
+
+[email, password, confirmPassword].forEach(input => {
+  input.addEventListener("keydown", event => {
+    if (event.key !== "Enter") return;
+
+    event.preventDefault();
+
+    if (confirmField.hidden) {
+      login.click();
+    } else {
+      signup.click();
+    }
+  });
+});
 
 // ==========================================
-// END OF AUTHENTICATION
+// INITIALIZATION MESSAGE
 // ==========================================
-```
+
+console.log("Atelier Vintage Firebase Authentication loaded.");
