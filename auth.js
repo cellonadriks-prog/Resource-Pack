@@ -14,6 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // ==========================================
+// ATELIER VINTAGE
 // FIREBASE CONFIGURATION
 // ==========================================
 
@@ -29,13 +30,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+// Keep users signed in
 const authReady = setPersistence(
   auth,
   browserLocalPersistence
 );
 
 // ==========================================
-// REDIRECT URL
+// REDIRECT
 // ==========================================
 
 const REDIRECT_URL =
@@ -48,22 +50,16 @@ const REDIRECT_URL =
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
-const confirmField = document.getElementById("confirmField");
 const message = document.getElementById("message");
 
 const signup = document.getElementById("signup");
 const login = document.getElementById("login");
 const google = document.getElementById("google");
 
-// ==========================================
-// CHECK REQUIRED ELEMENTS
-// ==========================================
-
 const required = {
   email,
   password,
   confirmPassword,
-  confirmField,
   message,
   signup,
   login,
@@ -86,31 +82,38 @@ if (missing.length) {
 
 const buttons = [signup, login, google];
 
+const originalLabels = new Map();
+
 buttons.forEach(button => {
-  button.dataset.originalText = button.textContent.trim();
+  originalLabels.set(button, button.innerHTML);
 });
 
 function setLoading(loading, activeButton = null) {
   buttons.forEach(button => {
     button.disabled = loading;
+    button.setAttribute("aria-busy", String(
+      loading && button === activeButton
+    ));
 
-    button.textContent =
-      button === activeButton && loading
+    button.innerHTML =
+      loading && button === activeButton
         ? "PLEASE WAIT..."
-        : button.dataset.originalText;
+        : originalLabels.get(button);
   });
 }
 
 // ==========================================
-// MESSAGE
+// MESSAGE SYSTEM
 // ==========================================
 
 function showMessage(text, isError = true) {
   message.textContent = text;
-
   message.style.color = isError
     ? "#e3bd88"
     : "#b9c99b";
+
+  message.setAttribute("role", "status");
+  message.setAttribute("aria-live", "polite");
 }
 
 // ==========================================
@@ -119,7 +122,7 @@ function showMessage(text, isError = true) {
 
 function redirectUser() {
   showMessage(
-    "Login successful! Redirecting...",
+    "Authentication successful. Redirecting...",
     false
   );
 
@@ -133,57 +136,67 @@ function redirectUser() {
 // ==========================================
 
 function showError(error) {
-  console.error("Authentication error:", {
-    code: error.code,
-    message: error.message
-  });
+  console.error("Authentication error:", error);
 
   const errors = {
     "auth/unauthorized-domain":
-      "This domain is not authorized in Firebase.",
+      "This website domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "This login method is not enabled in Firebase.",
+      "This sign-in method is not enabled.",
 
     "auth/popup-closed-by-user":
-      "Login was cancelled.",
+      "The login window was closed.",
 
     "auth/popup-blocked":
-      "Your browser blocked the login popup.",
-
-    "auth/account-exists-with-different-credential":
-      "This email is already registered using another sign-in method. Please use your original login method.",
+      "Your browser blocked the login window.",
 
     "auth/email-already-in-use":
-      "This email is already registered. Please log in.",
+      "This email is already registered. Please sign in.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Password must be at least 6 characters.",
+      "Your password must contain at least 6 characters.",
 
     "auth/invalid-credential":
       "Incorrect email or password.",
 
+    "auth/user-disabled":
+      "This account has been disabled.",
+
     "auth/network-request-failed":
-      "Network error. Check your internet connection.",
+      "Network error. Please check your connection.",
 
     "auth/too-many-requests":
-      "Too many attempts. Try again later."
+      "Too many attempts. Please try again later.",
+
+    "auth/account-exists-with-different-credential":
+      "This email uses another sign-in method. Please use your original method."
   };
 
   showMessage(
     errors[error.code] ||
-    `Something went wrong: ${error.code || error.message}`
+    "Something went wrong. Please try again."
   );
 }
 
 // ==========================================
-// EMAIL SIGN UP / LOGIN
+// INPUT VALIDATION
+// ==========================================
+
+function validateEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+// ==========================================
+// EMAIL AUTHENTICATION
 // ==========================================
 
 async function handleEmailAuth(mode, activeButton) {
+  if (activeButton.disabled) return;
+
   const userEmail = email.value.trim();
   const userPassword = password.value;
 
@@ -195,6 +208,12 @@ async function handleEmailAuth(mode, activeButton) {
     return;
   }
 
+  if (!validateEmail(userEmail)) {
+    showMessage("Please enter a valid email address.");
+    email.focus();
+    return;
+  }
+
   if (!userPassword) {
     showMessage("Please enter your password.");
     password.focus();
@@ -202,6 +221,12 @@ async function handleEmailAuth(mode, activeButton) {
   }
 
   if (mode === "signup") {
+    if (userPassword.length < 6) {
+      showMessage("Password must be at least 6 characters.");
+      password.focus();
+      return;
+    }
+
     if (!confirmPassword.value) {
       showMessage("Please confirm your password.");
       confirmPassword.focus();
@@ -209,15 +234,15 @@ async function handleEmailAuth(mode, activeButton) {
     }
 
     if (userPassword !== confirmPassword.value) {
-      showMessage("Passwords do not match.");
+      showMessage("Your passwords do not match.");
       confirmPassword.focus();
       return;
     }
   }
 
-  try {
-    setLoading(true, activeButton);
+  setLoading(true, activeButton);
 
+  try {
     await authReady;
 
     if (mode === "signup") {
@@ -243,37 +268,36 @@ async function handleEmailAuth(mode, activeButton) {
 }
 
 // ==========================================
-// SIGN UP BUTTON
+// SIGN UP
 // ==========================================
 
 signup.addEventListener("click", event => {
   event.preventDefault();
-
   handleEmailAuth("signup", signup);
 });
 
 // ==========================================
-// LOGIN BUTTON
+// SIGN IN
 // ==========================================
 
 login.addEventListener("click", event => {
   event.preventDefault();
-
   handleEmailAuth("login", login);
 });
 
 // ==========================================
-// GOOGLE LOGIN
+// GOOGLE AUTHENTICATION
 // ==========================================
 
 google.addEventListener("click", async event => {
   event.preventDefault();
 
+  if (google.disabled) return;
+
+  showMessage("");
+  setLoading(true, google);
+
   try {
-    showMessage("");
-
-    setLoading(true, google);
-
     await authReady;
 
     const provider = new GoogleAuthProvider();
