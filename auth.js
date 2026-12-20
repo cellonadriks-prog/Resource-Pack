@@ -1,4 +1,4 @@
-
+```javascript
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -12,10 +12,12 @@ import {
   signInWithPopup
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIG
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBlJI9zzsYCzgZIcGUVf7PzO_41qO-8ehc",
+  apiKey: "YOUR_FIREBASE_API_KEY",
   authDomain: "atelier-vintage.firebaseapp.com",
   projectId: "atelier-vintage",
   storageBucket: "atelier-vintage.firebasestorage.app",
@@ -23,12 +25,16 @@ const firebaseConfig = {
   appId: "1:514378719746:web:79a8a816233c6a8c08fd1b"
 };
 
+// ==========================================
 // INITIALIZE FIREBASE
+// ==========================================
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+// ==========================================
 // ELEMENTS
+// ==========================================
 
 const email = document.getElementById("email");
 const password = document.getElementById("password");
@@ -41,8 +47,16 @@ const login = document.getElementById("login");
 const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
+// ==========================================
+// REDIRECT DESTINATION
+// ==========================================
+
 const REDIRECT_URL =
   "https://sites.google.com/view/direkejdcellona/home";
+
+// ==========================================
+// BUTTONS
+// ==========================================
 
 const buttons = [
   signup,
@@ -51,13 +65,17 @@ const buttons = [
   facebook
 ];
 
-// SAVE ORIGINAL BUTTON TEXT
+// Save original button labels
 
 buttons.forEach(button => {
-  button.dataset.originalText = button.textContent.trim();
+  if (button) {
+    button.dataset.originalText = button.textContent.trim();
+  }
 });
 
-// FRIENDLY ERROR MESSAGES
+// ==========================================
+// ERROR HANDLING
+// ==========================================
 
 function showError(error) {
 
@@ -106,27 +124,37 @@ function showError(error) {
 
   };
 
-  message.textContent =
-    errors[error.code] ||
-    "Something went wrong. Please try again.";
+  if (message) {
+    message.textContent =
+      errors[error.code] ||
+      "Something went wrong. Please try again.";
+  }
 
 }
 
+// ==========================================
 // LOADING STATE
+// ==========================================
 
 function setLoading(loading, activeButton) {
 
   buttons.forEach(button => {
-    button.disabled = loading;
+    if (button) {
+      button.disabled = loading;
+    }
   });
 
-  activeButton.textContent = loading
-    ? "PLEASE WAIT..."
-    : activeButton.dataset.originalText;
+  if (activeButton) {
+    activeButton.textContent = loading
+      ? "PLEASE WAIT..."
+      : activeButton.dataset.originalText;
+  }
 
 }
 
+// ==========================================
 // EMAIL SIGN UP
+// ==========================================
 
 signup.addEventListener("click", async () => {
 
@@ -177,7 +205,9 @@ signup.addEventListener("click", async () => {
 
 });
 
+// ==========================================
 // EMAIL LOGIN
+// ==========================================
 
 login.addEventListener("click", async () => {
 
@@ -205,7 +235,9 @@ login.addEventListener("click", async () => {
 
 });
 
+// ==========================================
 // GOOGLE LOGIN
+// ==========================================
 
 google.addEventListener("click", async () => {
 
@@ -231,7 +263,9 @@ google.addEventListener("click", async () => {
 
 });
 
+// ==========================================
 // FACEBOOK LOGIN
+// ==========================================
 
 facebook.addEventListener("click", async () => {
 
@@ -245,6 +279,8 @@ facebook.addEventListener("click", async () => {
 
     await signInWithPopup(auth, provider);
 
+    // Redirect after successful Facebook authentication
+
     window.location.href = REDIRECT_URL;
 
   } catch (error) {
@@ -256,3 +292,4 @@ facebook.addEventListener("click", async () => {
   }
 
 });
+```
