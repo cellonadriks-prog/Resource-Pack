@@ -48,8 +48,15 @@ const google = document.getElementById("google");
 const facebook = document.getElementById("facebook");
 
 const required = {
-  email, password, confirmPassword, confirmField,
-  message, signup, login, google, facebook
+  email,
+  password,
+  confirmPassword,
+  confirmField,
+  message,
+  signup,
+  login,
+  google,
+  facebook
 };
 
 const missing = Object.entries(required)
@@ -57,19 +64,23 @@ const missing = Object.entries(required)
   .map(([name]) => name);
 
 if (missing.length) {
-  throw new Error("Missing HTML elements: " + missing.join(", "));
+  throw new Error(
+    "Missing HTML elements: " + missing.join(", ")
+  );
 }
 
 // BUTTON MANAGEMENT
 const buttons = [signup, login, google, facebook];
 
 buttons.forEach(button => {
-  button.dataset.originalText = button.textContent.trim();
+  button.dataset.originalText =
+    button.textContent.trim();
 });
 
 function setLoading(loading, activeButton = null) {
   buttons.forEach(button => {
     button.disabled = loading;
+
     button.textContent =
       button === activeButton && loading
         ? "PLEASE WAIT..."
@@ -79,12 +90,14 @@ function setLoading(loading, activeButton = null) {
 
 function showMessage(text, isError = true) {
   message.textContent = text;
-  message.style.color = isError ? "#e3bd88" : "#b9c99b";
+  message.style.color = isError
+    ? "#e3bd88"
+    : "#b9c99b";
 }
 
 // ERROR HANDLING
 function showError(error) {
-  console.error("Firebase error:", {
+  console.error("Authentication error:", {
     code: error.code,
     message: error.message,
     customData: error.customData
@@ -92,28 +105,28 @@ function showError(error) {
 
   const errors = {
     "auth/invalid-credential-or-provider-id":
-      "Facebook provider configuration is invalid. Check your Firebase Facebook App ID and App Secret.",
+      "Facebook provider credentials are invalid. Check the Facebook App ID and App Secret in Firebase.",
 
     "auth/invalid-oauth-client-id":
-      "Your Facebook App ID is incorrect.",
+      "Facebook App ID is incorrect.",
 
     "auth/unauthorized-domain":
-      "Your Vercel domain is not authorized in Firebase.",
+      "This domain is not authorized in Firebase Authentication.",
 
     "auth/operation-not-allowed":
-      "Facebook Login is not enabled in Firebase.",
+      "This sign-in method is not enabled in Firebase.",
 
     "auth/popup-closed-by-user":
-      "Facebook login was cancelled.",
+      "Login was cancelled.",
 
     "auth/popup-blocked":
       "Your browser blocked the login popup.",
 
     "auth/account-exists-with-different-credential":
-      "This email already uses another sign-in method. Sign in using that method first.",
+      "This email is already registered using another sign-in method.",
 
     "auth/email-already-in-use":
-      "This email is already registered. Please sign in.",
+      "This email is already registered. Please log in.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
@@ -128,7 +141,7 @@ function showError(error) {
       "Network error. Check your internet connection.",
 
     "auth/too-many-requests":
-      "Too many attempts. Try again later."
+      "Too many attempts. Please try again later."
   };
 
   showMessage(
@@ -142,7 +155,7 @@ function redirectUser() {
   window.location.assign(REDIRECT_URL);
 }
 
-// EMAIL AUTHENTICATION
+// EMAIL SIGN UP / LOGIN
 async function handleEmailAuth(mode, activeButton) {
   const userEmail = email.value.trim();
   const userPassword = password.value;
@@ -181,11 +194,15 @@ async function handleEmailAuth(mode, activeButton) {
 
     if (mode === "signup") {
       await createUserWithEmailAndPassword(
-        auth, userEmail, userPassword
+        auth,
+        userEmail,
+        userPassword
       );
     } else {
       await signInWithEmailAndPassword(
-        auth, userEmail, userPassword
+        auth,
+        userEmail,
+        userPassword
       );
     }
 
@@ -215,12 +232,18 @@ google.addEventListener("click", async event => {
   try {
     showMessage("");
     setLoading(true, google);
+
     await authReady;
 
     const provider = new GoogleAuthProvider();
+
     await signInWithPopup(auth, provider);
 
-    showMessage("Google login successful. Redirecting...", false);
+    showMessage(
+      "Google login successful. Redirecting...",
+      false
+    );
+
     redirectUser();
 
   } catch (error) {
@@ -229,26 +252,54 @@ google.addEventListener("click", async event => {
   }
 });
 
-// FACEBOOK LOGIN
+// FACEBOOK LOGIN - DIAGNOSTIC VERSION
 facebook.addEventListener("click", async event => {
   event.preventDefault();
 
   try {
     showMessage("");
     setLoading(true, facebook);
+
     await authReady;
 
     const provider = new FacebookAuthProvider();
 
-    // Request email permission
     provider.addScope("email");
 
-    await signInWithPopup(auth, provider);
+    console.log(
+      "Facebook provider ID:",
+      provider.providerId
+    );
 
-    showMessage("Facebook login successful. Redirecting...", false);
+    console.log(
+      "Firebase project:",
+      firebaseConfig.projectId
+    );
+
+    const result = await signInWithPopup(
+      auth,
+      provider
+    );
+
+    console.log("Facebook login successful:", {
+      uid: result.user.uid,
+      provider: result.providerId
+    });
+
+    showMessage(
+      "Facebook login successful. Redirecting...",
+      false
+    );
+
     redirectUser();
 
   } catch (error) {
+    console.error("FACEBOOK LOGIN DIAGNOSTICS:", {
+      code: error.code,
+      message: error.message,
+      customData: error.customData
+    });
+
     showError(error);
     setLoading(false);
   }
@@ -269,4 +320,6 @@ facebook.addEventListener("click", async event => {
   });
 });
 
-console.log("Atelier Vintage Authentication initialized.");
+console.log(
+  "Atelier Vintage Authentication initialized."
+);
